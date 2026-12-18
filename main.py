@@ -33,6 +33,10 @@ def check(line: str) -> str:
         raise ValueError(f"{len(words)} words exceeds {MAX_WORDS}")
     if line.count(".") != 1 or not line.endswith("."):
         raise ValueError("exactly one sentence, closed by its full stop")
+    if "  " in line:
+        raise ValueError("single spaces only, so it reads clean aloud")
+    if not line[0].isupper():
+        raise ValueError("a boss-facing excuse starts with a capital")
     return line
 
 
